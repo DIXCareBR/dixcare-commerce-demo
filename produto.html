@@ -1,3 +1,5 @@
+<!doctype html>
+<html lang="pt-BR">
 <title>Produto — Dix Medical</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
-  :root { --bg:#FAFBFD; --surface:#fff; --surface-2:#F1F4F8; --ink:#0A1622; --ink-soft:#45566A; --ink-faint:#7A8B9C; --line:#E6EBF1; --line-soft:#EFF3F7;
+  :root { --bg:#FAFBFD; --surface:#fff; --surface-2:#F1F4F8; --ink:#0A1622; --ink-soft:#45566A; --ink-faint:#64727F; --line:#E6EBF1; --line-soft:#EFF3F7;
     --primary:#01376B; --primary-2:#1668B0; --primary-bg:#E4EEF8; --cta:#3DC04E; --cta-d:#33A845; --sale:#E0393B;
     --r5:#158A44; --r4:#3DC04E; --r3:#E0A81E; --r2:#E07A1E; --r1:#E0393B;
     --shadow:0 2px 6px rgba(10,22,34,.05), 0 22px 46px -28px rgba(10,22,34,.35); }
@@ -43,7 +45,7 @@
 
   /* ---- Buy Box ---- */
   .buybox { background:var(--surface); border:1.5px solid var(--cta); border-radius:16px; padding:1.4rem; box-shadow:var(--shadow); position:sticky; top:5rem; }
-  .buybox .best { display:inline-flex; align-items:center; gap:.35rem; background:var(--cta); color:#fff; font-family:"IBM Plex Mono",monospace; font-size:.66rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:.25em .6em; border-radius:6px; }
+  .buybox .best { display:inline-flex; align-items:center; gap:.35rem; background:var(--cta); color:#01376B; font-family:"IBM Plex Mono",monospace; font-size:.66rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:.25em .6em; border-radius:6px; }
   .buybox .de { color:var(--ink-faint); text-decoration:line-through; font-size:.85rem; margin-top:.9rem; }
   .buybox .por { font-family:Archivo; font-weight:800; font-size:2.1rem; letter-spacing:-.03em; }
   .buybox .parc { color:var(--cta-d); font-weight:600; font-size:.85rem; }
@@ -52,7 +54,7 @@
   .vend { margin-top:1rem; padding-top:1rem; border-top:1px solid var(--line-soft); }
   .vend .nome { font-weight:600; display:flex; align-items:center; gap:.4rem; }
   .vend .selo { font-family:"IBM Plex Mono",monospace; font-size:.6rem; padding:.15em .4em; border-radius:4px; background:var(--primary-bg); color:var(--primary); text-transform:uppercase; }
-  .cta-buy { margin-top:1.1rem; width:100%; background:var(--cta); color:#fff; font-weight:700; font-size:1rem; padding:.85rem; border-radius:10px; display:flex; align-items:center; justify-content:center; gap:.5rem; }
+  .cta-buy { margin-top:1.1rem; width:100%; background:var(--cta); color:#01376B; font-weight:700; font-size:1rem; padding:.85rem; border-radius:10px; display:flex; align-items:center; justify-content:center; gap:.5rem; }
   .cta-buy:hover { background:var(--cta-d); }
   .cta-cart { margin-top:.6rem; width:100%; background:var(--surface-2); color:var(--ink); font-weight:600; font-size:.9rem; padding:.75rem; border-radius:10px; }
 
@@ -70,7 +72,7 @@
   .oferta .info2 .d { font-size:.76rem; color:var(--ink-faint); margin-top:.1rem; }
   .oferta .pr { text-align:right; } .oferta .pr .v { font-family:Archivo; font-weight:800; font-size:1.1rem; }
   .oferta .pr .f { font-size:.72rem; color:var(--cta-d); font-weight:600; }
-  .oferta .tag-win { font-family:"IBM Plex Mono",monospace; font-size:.6rem; background:var(--cta); color:#fff; padding:.15em .4em; border-radius:4px; text-transform:uppercase; }
+  .oferta .tag-win { font-family:"IBM Plex Mono",monospace; font-size:.6rem; background:var(--cta); color:#01376B; padding:.15em .4em; border-radius:4px; text-transform:uppercase; }
 
   .porque { background:var(--primary-bg); border:1px solid var(--primary); border-radius:12px; padding:.9rem 1.1rem; font-size:.84rem; margin-top:1rem; color:var(--ink); }
   .porque b { color:var(--primary); }
@@ -160,10 +162,10 @@
       const desc=(prod.nome||'')+' — '+(prod.preco>0?('a partir de R$ '+Number(prod.preco).toLocaleString('pt-BR')):'sob consulta')+'. Vendido pela Dix Medical, vendedor oficial com AFE. Preço, frete e prazo na hora.';
       const md=document.head.querySelector('meta[name=description]'); if(md) md.setAttribute('content',desc);
       let c=document.head.querySelector('link[rel=canonical]'); if(!c){c=document.createElement('link');c.rel='canonical';document.head.appendChild(c);} c.href=url;
-      const ld={"@context":"https://schema.org","@type":"Product","name":prod.nome,"category":prod.cat,"image":prod.img||undefined,"offers":{"@type":"Offer","priceCurrency":"BRL","price":(prod.preco>0?Number(prod.preco).toFixed(2):undefined),"availability":"https://schema.org/InStock","seller":{"@type":"Organization","name":"Dix Medical"},"url":url}};
+      const ld={"@context":"https://schema.org","@type":"Product","name":prod.nome,"category":prod.cat,"image":prod.img?new URL(prod.img,location.href).href:undefined,"offers":{"@type":"Offer","priceCurrency":"BRL","price":(prod.preco>0?Number(prod.preco).toFixed(2):undefined),"availability":"https://schema.org/InStock","seller":{"@type":"Organization","name":"Dix Medical"},"url":url}};
       const sc=document.createElement('script'); sc.type='application/ld+json'; sc.textContent=JSON.stringify(ld); document.head.appendChild(sc);
     }catch(e){} })();
-    const gal=document.querySelector('.gal'); if(gal){ gal.style.background='#fff'; gal.style.padding='1rem'; gal.innerHTML = `<img src="${prod.img}" alt="${prod.nome}" style="max-width:100%;max-height:340px;object-fit:contain;display:block;margin:0 auto">`; }
+    const gal=document.querySelector('.gal'); if(gal){ gal.style.background='#fff'; gal.style.padding='1rem'; gal.innerHTML = `<img src="${prod.img}" alt="${prod.nome}" fetchpriority="high" width="480" height="480" style="max-width:100%;max-height:340px;object-fit:contain;display:block;margin:0 auto">`; }
     document.querySelector('.cat').textContent = prod.cat;
     document.querySelector('h1.nome').textContent = prod.nome;
     document.querySelector('.crumb').innerHTML = `<a href="plataforma.html">Início</a> › <a href="plataforma.html#produtos">${prod.cat}</a> › ${prod.nome}`;
