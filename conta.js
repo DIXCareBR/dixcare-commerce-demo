@@ -118,7 +118,7 @@
         <div class="cl-erro" id="cl-erro"></div>
         <button class="cl-go" id="cl-salvar">Salvar e continuar</button>
       </div>
-      <p class="cl-nota">Fica só neste navegador (é uma conta leve de demonstração). No site definitivo vira login de verdade com "meus pedidos" no servidor.</p>`;
+      <p class="cl-nota">Os seus dados ficam só neste navegador e seguem junto com o pedido pelo WhatsApp.</p>`;
     body.querySelector('#cl-salvar').addEventListener('click', () => {
       const nome = val('cl-nome'), wa = val('cl-wa');
       const err = body.querySelector('#cl-erro');

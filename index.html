@@ -579,7 +579,7 @@
       <div><h4>Atendimento</h4><a href="https://wa.me/5511943163804" target="_blank" rel="noopener">(11) 94316-3804</a><a href="mailto:contato@dixmedical.com.br">contato@dixmedical.com.br</a><a href="dados.html">Como cuidamos dos dados</a></div>
     </div>
   </div>
-  <div class="wrap"><div class="foot-bar">Protótipo premium · plataforma de vendas · dados da Dix Medical reais · parceiros ilustrativos · 30 ago 2026</div></div>
+  <div class="wrap"><div class="foot-bar">Dix Medical · plataforma de produtos e serviços da saúde · vendedor oficial com AFE</div></div>
 </footer>
 
 <script src="cart.js"></script>
@@ -602,7 +602,7 @@
   const cardHTML = p => {
     const temPreco = p.preco > 0, consulta = p.modo === 'SOB_CONSULTA' || !temPreco;
     const preco = temPreco
-      ? `<div class="po">${brl(p.preco)} <small>à vista</small></div>${p.preco>=300?`<div class="parcela">ou 12× de ${brl(p.preco/12)} sem juros</div>`:''}`
+      ? `<div class="po">${brl(p.preco)} <small>à vista</small></div>`
       : `<div class="po" style="font-size:1.05rem;color:var(--ink-soft)">Sob consulta</div>`;
     return `<article class="prod reveal in" data-p="${p.p}" onclick="location.href='produto.html?p=${encodeURIComponent(p.p)}'" style="cursor:pointer">
       <div class="fig" style="background:#fff url('${p.img}') center/contain no-repeat;border:1px solid var(--line);border-radius:12px 12px 0 0"></div>
