@@ -171,7 +171,7 @@
     document.querySelector('.crumb').innerHTML = `<a href="plataforma.html">Início</a> › <a href="plataforma.html#produtos">${prod.cat}</a> › ${prod.nome}`;
     const meta=document.querySelector('.meta'); if(meta) meta.style.display='none';
     const blocos=document.querySelectorAll('.bloco');
-    if(blocos[0]) blocos[0].querySelector('p').textContent='Produto da linha Dix Medical, vendido e entregue pela Dix Medical — vendedor oficial com AFE própria. Para a especificação técnica completa, fale com a gente ou veja na loja Dix.';
+    if(blocos[0]){ blocos[0].querySelector('p').style.whiteSpace='pre-line'; } if(blocos[0]) blocos[0].querySelector('p').textContent=(prod.desc?prod.desc+'\n\n':'')+'Produto da linha Dix Medical, vendido e entregue pela Dix Medical — vendedor oficial com AFE própria. Para a especificação técnica completa, fale com a gente ou veja na loja Dix.';
     if(blocos[1]) blocos[1].style.display='none';
     const ofr=document.querySelector('.ofertas'); if(ofr) ofr.style.display='none';
 

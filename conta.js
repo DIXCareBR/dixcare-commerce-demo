@@ -118,7 +118,7 @@
         <div class="cl-erro" id="cl-erro"></div>
         <button class="cl-go" id="cl-salvar">Salvar e continuar</button>
       </div>
-      <p class="cl-nota">Os seus dados ficam só neste navegador e seguem junto com o pedido pelo WhatsApp.</p>`;
+      <p class="cl-nota">Os seus dados ficam só neste navegador e seguem junto com o pedido pelo WhatsApp.</p><p class="cl-nota" style="margin-top:.6rem;text-align:center"><a href="painel.html" style="color:#01376B;font-weight:600;text-decoration:underline">Sou da equipe Dix → Painel da loja</a></p>`;
     body.querySelector('#cl-salvar').addEventListener('click', () => {
       const nome = val('cl-nome'), wa = val('cl-wa');
       const err = body.querySelector('#cl-erro');

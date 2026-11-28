@@ -359,6 +359,7 @@
   .sh-arrow:hover { color:var(--primary); border-color:var(--primary); }
   .sh-prev { left:-.6rem; } .sh-next { right:-.6rem; }
   @media (max-width:52rem){ .sh-arrow { display:none; } }
+  .serv .cap{position:relative} .serv .cap .cred{position:absolute;right:6px;bottom:5px;z-index:2;font-size:.6rem;line-height:1.3;background:rgba(10,22,34,.62);color:#fff;padding:.1rem .4rem;border-radius:4px;text-decoration:none;max-width:90%}
 </style>
 
 
@@ -730,11 +731,11 @@
     const el = document.getElementById(elId); if(!el) return;
     el.innerHTML = arr.map(s => `
     <div class="serv reveal in${s.img?(s.branco?' has-img has-prod':' has-img'):''}">
-      <div class="cap"${s.img?` style="background-image:url('${s.img}')"`:''}>${s.fut?'':'<span class="selo">Disponível</span>'}
+      <div class="cap"${s.img?` style="background-image:url('${s.img}')"`:''}>${s.fut?'':'<span class="selo">Disponível</span>'}${s.credito?`<a class="cred" href="${s.creditoUrl||'#'}" target="_blank" rel="noopener">${s.credito}</a>`:''}
         <div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">${s.ico}</svg></div>
       </div>
       <div class="bd"><h3>${s.nome}</h3><p>${s.desc}</p>
-        <div class="foot"><span class="pr">${s.pr} <small>${s.por}</small></span><span class="por">${verbo} →</span></div>
+        <div class="foot"><span class="pr">${/^R\$/.test(s.pr)?'<small>a partir de</small> ':''}${s.pr} <small>${s.por}</small></span><span class="por">${verbo} →</span></div>
       </div>
     </div>`).join('');
   }
@@ -743,7 +744,7 @@
     const grids={ sistemas:['grade-sistemas','conhecer'], locacao:['grade-locacao','orçar'], profissionais:['grade-prof','contratar'] };
     function pintar(data){
       if(!data||!data.itens) return;
-      const byP={}; data.itens.forEach(it=>{ (byP[it.pista]=byP[it.pista]||[]).push({ ico:it.ico, nome:it.nome, desc:it.desc, pr:it.preco, por:it.unidade, fut:!it.disponivel, img:it.img, branco:it.branco }); });
+      const byP={}; data.itens.forEach(it=>{ (byP[it.pista]=byP[it.pista]||[]).push({ ico:it.ico, nome:it.nome, desc:it.desc, pr:it.preco, por:it.unidade, fut:!it.disponivel, img:it.img, branco:it.branco, credito:it.credito, creditoUrl:it.credito_url }); });
       for(const p in grids){ const g=grids[p]; renderServ(byP[p]||[], g[0], g[1]); }
     }
     let ov=null; try{ ov=JSON.parse(localStorage.getItem('dixservicos.v1')); }catch(e){}
